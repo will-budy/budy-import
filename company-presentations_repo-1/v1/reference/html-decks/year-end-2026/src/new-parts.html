@@ -1,0 +1,376 @@
+<!--CSS-->
+/* ===== v2: year-end update slides ===== */
+.lbl{font-family:var(--mono);font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lbl.b{color:var(--blue)}
+.wm .lg{height:34px;width:auto}
+.fadeup{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+
+/* 1: the cut */
+.ct-dk{position:absolute;inset:0;background:var(--dark)}
+.ct-bot{position:absolute;left:1010px;top:96px;width:440px;height:440px;filter:drop-shadow(0 0 60px rgba(0,150,255,.25))}
+.ct-rk{position:absolute;left:880px;top:590px;color:var(--blue)}
+.ct-rh{position:absolute;left:880px;top:622px;font-size:110px;font-weight:800;letter-spacing:-.03em;color:#f3f1ef;line-height:1}
+.ct-rh b{color:var(--blue)}
+.ct-rs{position:absolute;left:884px;top:752px;font-size:30px;color:#9e9a95}
+.ct-pp{position:absolute;inset:0;background:var(--paper);clip-path:polygon(0 0,832px 0,704px 900px,0 900px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.ct-lc{transition:opacity .6s}
+.ct-logo{position:absolute;left:104px;top:330px;width:460px}
+.ct-ls{position:absolute;left:108px;top:480px;font-size:38px;color:#4b4844}
+.ct-lk{position:absolute;left:108px;top:290px}
+.ct-shot{position:absolute;left:104px;top:470px;width:600px;border-radius:14px;border:1.5px solid #e2dfd9;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.ct-edge{position:absolute;left:767px;top:-10px;width:3px;height:920px;background:var(--blue);box-shadow:0 0 30px var(--blue);transform:rotate(8.09deg);transition:left 1.3s cubic-bezier(.7,0,.2,1)}
+.s1 .ct-pp{clip-path:polygon(0 0,-140px 0,-268px 900px,0 900px)}
+.s1 .ct-edge{left:-205px;opacity:0}
+.ct-edge{transition:left 1.3s cubic-bezier(.7,0,.2,1),opacity .4s 1s}
+.ct-r{position:absolute;inset:0;transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.s1 .ct-r{transform:translateX(-372px)}
+.s1 .ct-lc{opacity:0}
+.ct-yr{position:absolute;left:104px;top:838px;opacity:0;transition:opacity .6s .7s;color:#6e6a66}
+.s1 .ct-yr{opacity:1}
+
+/* 2: agenda */
+.ag-h{position:absolute;left:104px;top:150px;font-size:110px;font-weight:700;letter-spacing:-.02em;color:#f3f1ef;line-height:1}
+.ag-s{position:absolute;left:104px;top:300px;width:600px;font-size:30px;line-height:1.35;color:#9e9a95}
+.ag-l{position:absolute;left:104px;top:310px;width:760px}
+.ag-r{display:grid;grid-template-columns:70px 1fr;align-items:baseline;border-top:1.5px solid #2c2c2c;padding:26px 0 28px;animation:up .6s both}
+.ag-r:last-child{border-bottom:1.5px solid #2c2c2c}
+.ag-r i{font-style:normal;font-family:var(--mono);font-size:18px;color:var(--blue);letter-spacing:.08em}
+.ag-r b{display:block;font-size:40px;font-weight:700;color:#f3f1ef;letter-spacing:-.01em}
+.ag-r span{display:block;font-size:22px;color:#8e8a85;margin-top:4px}
+
+/* 3: where we started */
+.bi-h{position:absolute;left:104px;top:100px;width:700px;font-size:62px;font-weight:800;letter-spacing:-.025em;line-height:1.06}
+.bi-l{position:absolute;left:104px;top:400px;width:620px}
+.bi-r{border-top:2px solid #e2dfd9;padding:22px 0 24px;display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:baseline}
+.bi-r:last-child{border-bottom:2px solid #e2dfd9}
+.bi-r b{font-size:28px;font-weight:700}.bi-r span{font-size:22px;line-height:1.35;color:#4b4844}
+.bi-sh{position:absolute;border-radius:14px;border:1.5px solid #e2dfd9;box-shadow:0 20px 60px rgba(0,0,0,.14);opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.bi-sh.a{left:830px;top:150px;width:640px}
+.bi-sh.b{left:930px;top:380px;width:600px;transition-delay:.25s}
+.bi-sh.c{left:790px;top:520px;width:560px;transition-delay:.5s}
+.s1 .bi-sh{opacity:1;transform:none}
+
+/* 4: the pattern */
+.pt-h{position:absolute;left:104px;top:100px;font-size:60px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.pt-col{position:absolute;top:240px;width:180px}
+.pt-col .lbl{font-size:14px;margin-bottom:12px}
+.pt-card{height:520px;border:2px solid #e2dfd9;border-radius:16px;background:#fff;padding:14px 12px}
+.pt-p{display:flex;align-items:center;gap:10px;height:98px;transition:opacity .5s}
+.pt-p i{width:46px;height:46px;border-radius:50%;background:#e6e3de;flex:none;position:relative;transition:all .5s}
+.pt-p i::after{content:"";position:absolute;left:15px;top:9px;width:16px;height:16px;border-radius:50%;background:#fff;opacity:.85;box-shadow:-1px 17px 0 4px #fff}
+.pt-p span{font-size:16px;line-height:1.2;color:#555;transition:color .5s}
+.s1 .pt-p.m i{background:var(--blue);box-shadow:0 0 0 7px rgba(0,150,255,.2)}
+.s1 .pt-p.m span{color:var(--blue);font-weight:700}
+.s2 .pt-p:not(.m){opacity:.18}
+.pt-svg{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+.pt-svg path{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:1800;stroke-dashoffset:1800;transition:stroke-dashoffset 1.6s ease}
+.s2 .pt-svg path{stroke-dashoffset:0}
+.pt-end{position:absolute;left:1316px;top:452px;width:184px;height:112px;border-radius:18px;background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 22px;opacity:0;transform:scale(.9);transition:all .6s 1.3s}
+.pt-end small{font-family:var(--mono);font-size:13px;letter-spacing:.1em;opacity:.85}
+.pt-end b{font-size:34px;font-weight:800;letter-spacing:-.01em}
+.s2 .pt-end{opacity:1;transform:none}
+.pt-note{position:absolute;left:104px;top:832px;font-size:13px}
+
+/* 5: the builder (uses .rw rows from "What is BudyII") */
+.bd5 .rw small{opacity:1;max-height:none;color:#9e9a95}
+.bd5 .rw.R small{color:#6a6a70}
+.bd5 .rw.L{height:182px}
+.nb{width:84px;height:84px;border-radius:22px;background:linear-gradient(160deg,#1d2a36,#121820);border:1.5px solid #24425e;display:grid;place-items:center;flex:none}
+.nb svg{width:42px;height:42px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bi.ic{display:grid;place-items:center}.bi.ic svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 6: the split */
+.sp-h{position:absolute;left:104px;top:100px;font-size:62px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.sp-svg{position:absolute;left:0;top:0;width:1600px;height:900px}
+.sp-svg path{fill:none;stroke-width:6;stroke-linecap:round}
+.sp-svg .tr{stroke:#161616}
+.sp-svg .up{stroke:#161616;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.2s ease}
+.sp-svg .dn{stroke:var(--blue);stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.2s ease}
+.s1 .sp-svg .up{stroke-dashoffset:0}.s2 .sp-svg .dn{stroke-dashoffset:0}
+.sp-svg circle{fill:var(--paper);stroke:#161616;stroke-width:4}
+.sp-y{position:absolute;font-size:15px}
+.sp-c{position:absolute;left:820px;width:680px;opacity:0;transform:translateY(16px);transition:opacity .6s .7s,transform .6s .7s}
+.s1 .sp-c.u,.s2 .sp-c.d{opacity:1;transform:none}
+.sp-c .nm{display:flex;align-items:center;gap:14px;font-size:36px;font-weight:800;letter-spacing:-.01em}
+.sp-c .nm img{height:46px;width:auto}
+.sp-c p{font-size:23px;line-height:1.4;color:#4b4844;margin-top:10px}
+.sp-c.d .nm b{color:var(--blue);font-weight:800}
+.sp-trk{position:absolute;left:104px;top:410px;width:360px}
+.sp-trk img{height:44px}
+.sp-trk p{font-size:22px;color:#4b4844;margin-top:10px;line-height:1.35}
+
+/* 12: interviews */
+.iv-n{position:absolute;left:96px;top:150px;font-size:280px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--blue)}
+.iv-s{position:absolute;left:104px;top:430px;width:560px;font-size:30px;line-height:1.3;font-weight:600}
+.iv-d{position:absolute;left:104px;top:560px;width:560px;display:grid;grid-template-columns:repeat(15,1fr);gap:10px}
+.iv-d i{aspect-ratio:1;border-radius:50%;background:#161616;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.iv-r{position:absolute;left:760px;width:740px;border-top:2px solid #e2dfd9;padding-top:20px;display:grid;grid-template-columns:60px 1fr;opacity:.12;transition:opacity .5s}
+.iv-r i{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--blue);padding-top:10px}
+.iv-r b{font-size:36px;font-weight:800;letter-spacing:-.015em}
+.iv-r p{font-size:22px;line-height:1.4;color:#4b4844;margin-top:6px}
+.s1 .iv-r.r1,.s2 .iv-r.r2,.s3 .iv-r.r3,.s4 .iv-r.r4{opacity:1}
+.iv-r.r4 b{color:var(--blue)}
+
+/* 13: stories: reuses .sc-* layout */
+.sc-em .ex{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#8a8a92}
+
+/* 14: do you see yourself */
+.yo-k{position:absolute;left:104px;top:200px;color:var(--blue)}
+.yo-h{position:absolute;left:104px;top:240px;width:760px;font-size:96px;line-height:1.04;font-weight:700;color:#f3f1ef;letter-spacing:-.02em}
+.yo-l{position:absolute;left:104px;top:520px;display:flex;flex-direction:column;gap:20px}
+.yo-l div{display:flex;align-items:center;gap:18px;font-size:32px;color:#cfcbc6;animation:up .6s both}
+.yo-l div::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--blue);flex:none}
+
+/* 15: the invitation */
+.iv-card{position:absolute;left:380px;top:90px;width:840px;height:720px;background:var(--paper);color:var(--ink);border-radius:10px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px #2c2c2c;display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 90px 0;animation:up .9s .1s both}
+.iv-card img{width:84px;height:84px}
+.iv-card .lbl{margin-top:20px;color:var(--blue)}
+.iv-card h2{font-size:120px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:26px}
+.iv-card p{font-size:27px;line-height:1.45;color:#4b4844;margin-top:28px}
+.iv-card .ft{position:absolute;left:90px;right:90px;bottom:48px;border-top:1.5px solid #d9d6d1;padding-top:22px;display:flex;justify-content:space-between}
+.iv-card .ft .lbl{margin:0;font-size:15px}
+
+/* 16: two ways */
+.tw-h{position:absolute;left:104px;top:150px;font-size:96px;font-weight:700;letter-spacing:-.02em;color:#f3f1ef;line-height:1.05}
+.tw-s{position:absolute;left:104px;top:390px;width:640px;font-size:30px;line-height:1.35;color:#9e9a95}
+.tw-m{position:absolute;left:104px;top:690px;display:flex;flex-direction:column;gap:10px}
+.tw-m b{font-size:44px;font-weight:700;color:#f3f1ef;letter-spacing:-.01em}
+
+/* 17: questions */
+.q-h{position:absolute;left:104px;top:380px;font-size:128px;font-weight:800;letter-spacing:-.04em;color:#f3f1ef;line-height:1}
+.q-s{position:absolute;left:108px;top:540px;width:640px;font-size:30px;line-height:1.4;color:#9e9a95}.q-s b{color:#f3f1ef;font-weight:600}
+
+/* smooth backgrounds: no visible rings */
+.s1c1{background:radial-gradient(closest-side,rgba(44,46,52,.85),rgba(30,31,35,.55) 40%,rgba(18,18,20,.25) 70%,rgba(11,11,11,0))!important}
+.s1c2{background:radial-gradient(closest-side,rgba(0,150,255,.13),rgba(0,150,255,.05) 55%,rgba(0,150,255,0))!important;box-shadow:none!important}
+.slide.dark::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* slide change: fade through black */
+body:not(.overview) .frame{animation:fin .55s ease both}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+/* pattern slide */
+.pt-sub{position:absolute;left:104px;top:182px;font-size:26px;color:#6e6a66}
+.pt-col .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pt-col .hd em{width:30px;height:30px;border-radius:8px;background:#eceae4;display:grid;place-items:center}
+.pt-col .hd svg{width:18px;height:18px;stroke:#6e6a66;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pt-col .hd .lbl{font-size:13px;margin:0}
+.pt-p{height:96px}
+.pt-p i{width:50px;height:50px;border-radius:14px;background:#f1efeb;display:grid;place-items:center}
+.pt-p i::after{display:none}
+.pt-p i svg{width:28px;height:28px;stroke:#9e9a95;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.s1 .pt-p.m i{background:var(--blue);box-shadow:0 0 0 7px rgba(0,150,255,.18)}
+.s1 .pt-p.m i svg{stroke:#fff}
+.pt-svg{z-index:1}
+.pt-p.m span,.pt-p.m i{position:relative;z-index:2}
+.s1 .pt-p.m span{background:#fff;border-radius:6px;padding:3px 6px;margin-left:-6px;box-shadow:0 0 0 3px #fff}
+.pt-svg path{stroke-width:3.5;stroke-dasharray:2400;stroke-dashoffset:2400;transition:stroke-dashoffset 1.8s ease}
+
+/* AI gap slide */
+.gp-h{position:absolute;left:104px;top:150px;width:1300px;font-size:92px;font-weight:700;letter-spacing:-.025em;line-height:1.04;color:#f3f1ef}
+.gp-s{position:absolute;left:104px;top:370px;font-size:30px;color:#9e9a95}
+.gp-c{position:absolute;top:480px;width:640px;border-top:1.5px solid #2c2c2c;padding-top:22px}
+.gp-c .lbl{font-size:16px}
+.gp-c ol{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.gp-c li{display:flex;align-items:center;gap:18px;font-size:32px;color:#8e8a85;opacity:0;transform:translateY(12px);transition:all .5s}
+.gp-c li i{font-style:normal;font-family:var(--mono);font-size:15px;width:34px;color:#5d5a57}
+.gp-c.b{border-top-color:var(--blue)}.gp-c.b li{color:#f3f1ef}.gp-c.b li i{color:var(--blue)}
+.s1 .gp-c.a li,.s2 .gp-c.b li{opacity:1;transform:none}
+.gp-c li:nth-child(2){transition-delay:.15s}.gp-c li:nth-child(3){transition-delay:.3s}
+<!--/CSS-->
+
+<!--S:cut-->
+<section class="slide dark" data-title="Budy to BudyII" data-steps="1">
+  <div class="ct-dk"></div><div class="s1c1"></div><div class="s1c2"></div>
+  <div class="ct-r"><img class="ct-bot" src="IMG0" alt="">
+  <div class="ct-rk lbl b">Where we are now</div>
+  <div class="ct-rh">Budy<b>II</b></div>
+  <div class="ct-rs" contenteditable>A personal AI business teammate for builders.</div></div>
+  <div class="ct-pp"><div class="ct-lc">
+    <div class="ct-lk lbl">Where we started</div>
+    <img class="ct-logo" src="budy-logo.png" alt="Budy">
+    <div class="ct-ls" contenteditable>AI for senior living.</div>
+  </div></div>
+  <div class="ct-edge"></div>
+  <div class="ct-yr lbl">Year-end update · December 2026</div>
+</section>
+<!--/S-->
+
+<!--S:agenda-->
+<section class="slide dark" data-title="Today">
+  <div class="s1c1"></div><div class="s1c2 s6glow"></div>
+  <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
+  <div class="s6k">YEAR-END UPDATE · 2026</div>
+  <div class="ag-h">Today</div>
+  <div class="ag-l">
+    <div class="ag-r" style="animation-delay:.1s"><i>01</i><div><b>Where we started</b></div></div>
+    <div class="ag-r" style="animation-delay:.25s"><i>02</i><div><b>What we built</b></div></div>
+    <div class="ag-r" style="animation-delay:.4s"><i>03</i><div><b>Who uses it</b></div></div>
+    <div class="ag-r" style="animation-delay:.55s"><i>04</i><div><b>How you can help</b></div></div>
+  </div>
+</section>
+<!--/S-->
+
+<!--S:budy1-->
+<section class="slide" data-title="Where we started" data-steps="1">
+  <div class="s4k mono">Where we started</div>
+  <div class="bi-h" contenteditable>Budy I: AI for senior living operators.</div>
+  <div class="wm s4wm"><img class="lg" src="budy-logo.png" alt="Budy" style="height:40px;width:auto"></div>
+  <div class="bi-l">
+    <div class="bi-r"><b>Leasing</b><span contenteditable>Found prospects who went cold and drafted the follow-up.</span></div>
+    <div class="bi-r"><b>Billing</b><span contenteditable>Caught charges that were missed when care levels changed.</span></div>
+    <div class="bi-r"><b>Operations</b><span contenteditable>Sent leaders a weekly view of every community.</span></div>
+  </div>
+  <img class="bi-sh a" src="shot_ZGlmqnmTDo6rsJyjqsN71WFi0.jpg" alt="">
+  <img class="bi-sh b" src="shot_nTZ6gogj9hYu6M4XziIRGLIGpM.jpg" alt="">
+  <img class="bi-sh c" src="shot_D13uAhh4zHP3o8ryzDECyfGsgxo.jpg" alt="">
+</section>
+<!--/S-->
+
+<!--S:pattern-->
+<section class="slide" data-title="What senior living taught us" data-steps="2">
+  <div class="s4k mono">What senior living taught us</div>
+  <div class="pt-h" contenteditable>In every account, one type of person got it.</div>
+  <div class="pt-sub" contenteditable>While we sold Budy to senior living operators, the same persona understood it first. Every time.</div>
+  <div class="wm s4wm"><img src="IMG2" alt=""><span>Budy<b>II</b></span></div>
+  %%PATTERN%%
+  <div class="pt-end"><small>A PATTERN</small><b>The builder</b></div>
+</section>
+<!--/S-->
+
+<!--S:builder-->
+<section class="slide bd5" data-title="The builder" data-steps="2">
+  <div class="s3l"></div><div class="s3r"></div>
+  <div class="s3t" contenteditable>The builder</div>
+  <div class="wm s3wm"><img src="IMG5" alt=""><span>Budy<b>II</b></span></div>
+  <div class="s3lab" style="left:104px;color:#bdb9b4">WHO THEY ARE</div><div class="s3lab" style="left:904px;color:#0096ff">WHAT THEY SHARE</div>
+  <div class="rw L rule" style="top:251px"></div><div class="rw R rule" style="top:251px"></div>
+  <div class="rw L" style="top:251px"><div class="nb"><svg viewBox="0 0 24 24"><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M3 13h18"/></svg></div><span class="tx"><span contenteditable>CXOs</span><small contenteditable>They run functions that are bigger than their calendars.</small></span></div>
+  <div class="rw L" style="top:433px"><div class="nb"><svg viewBox="0 0 24 24"><path d="M12 3c3.5 2 5.5 5.5 5.5 10l-2.5 2.5h-6L6.5 13C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 15.5L7 20l3-1.5M15 15.5L17 20l-3-1.5"/></svg></div><span class="tx"><span contenteditable>Founders</span><small contenteditable>They carry the whole company in their heads.</small></span></div>
+  <div class="rw L" style="top:615px"><div class="nb"><svg viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></div><span class="tx"><span contenteditable>Owner-operators</span><small contenteditable>They run the business and do the work.</small></span></div>
+  <div class="rw R" style="top:251px"><div class="bi ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><span class="tx"><span contenteditable>They take risks</span><small contenteditable>They bet early and own the result.</small></span></div>
+  <div class="rw R" style="top:387.5px"><div class="bi ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg></div><span class="tx"><span contenteditable>They see the big picture</span><small contenteditable>They connect parts of the business.</small></span></div>
+  <div class="rw R" style="top:524px"><div class="bi ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></div><span class="tx"><span contenteditable>They experiment</span><small contenteditable>They try new tools before others do.</small></span></div>
+  <div class="rw R" style="top:660.5px"><div class="bi ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></div><span class="tx"><span contenteditable>They go and get it</span><small contenteditable>Ambition is not their problem. Time is.</small></span></div>
+  <div class="rw L rule" style="top:797px"></div><div class="rw R rule" style="top:797px"></div>
+</section>
+<!--/S-->
+
+<!--S:split-->
+<section class="slide" data-title="The split" data-steps="2">
+  <div class="s4k mono">The split</div>
+  <div class="sp-h" contenteditable>One company became two product lines.</div>
+  <div class="wm s4wm"><img src="IMG7" alt=""><span>Budy<b>II</b></span></div>
+  <svg class="sp-svg" viewBox="0 0 1600 900">
+    <path class="tr" d="M110 540 H600"/>
+    <path class="up" d="M600 540 C680 540 680 380 760 380 H1500"/>
+    <path class="dn" d="M600 540 C680 540 680 700 760 700 H1500"/>
+    <circle cx="110" cy="540" r="10"/><circle cx="600" cy="540" r="10"/>
+  </svg>
+  <div class="sp-y lbl" style="left:96px;top:570px">Then</div>
+  <div class="sp-y lbl" style="left:578px;top:570px">Now</div>
+  <div class="sp-trk"><img src="budy-logo.png" alt="Budy"><p contenteditable>One product for senior living operators.</p></div>
+  <div class="sp-c u" style="top:244px"><div class="nm"><img src="budy-logo.png" alt="Budy"> for Senior Living</div><p contenteditable>An independent product line with a dedicated salesperson. It continues to serve senior living operators.</p></div>
+  <div class="sp-c d" style="top:564px"><div class="nm"><img src="IMG9" alt="" style="height:52px">Budy<b>II</b></div><p contenteditable>A personal AI business teammate for builders, in any industry. The founders now put their time here.</p></div>
+</section>
+<!--/S-->
+
+<!--S:interviews-->
+<section class="slide" data-title="74 interviews" data-steps="3">
+  <div class="s4k mono">What we heard</div>
+  <div class="wm s4wm"><img src="IMG10" alt=""><span>Budy<b>II</b></span></div>
+  <div class="iv-n">74</div>
+  <div class="iv-s" contenteditable>interviews with CXOs, founders and owner-operators this year.</div>
+  <div class="iv-d">%%DOTS%%</div>
+  <div class="lbl" style="position:absolute;left:760px;top:150px">What they told us</div>
+  <div class="iv-r r1" style="top:230px"><i>01</i><div><b contenteditable>They want leverage</b><p contenteditable>Their judgment is the asset. It does not scale past their own calendar.</p></div></div>
+  <div class="iv-r r2" style="top:420px"><i>02</i><div><b contenteditable>They want work off their plate</b><p contenteditable>Not more advice. They want someone to own the task and close it.</p></div></div>
+  <div class="iv-r r3" style="top:610px"><i>03</i><div><b contenteditable>They want their time back</b><p contenteditable>For the decisions only they can make, and for life outside work.</p></div></div>
+</section>
+<!--/S-->
+
+<!--S:stories-->
+<section class="slide" data-title="Beta stories" data-steps="2">
+  <div class="s5k mono">From the private beta</div>
+  <div class="s5h" contenteditable>Three builders. What each one<br>gave to BudyII.</div>
+  <div class="wm s5wm"><img src="IMG12" alt=""><span>Budy<b>II</b></span></div>
+  <div class="sc-tabs"><div class="sc-t" data-go="0"><i>01</i><span>Sales leader</span></div><div class="sc-t" data-go="1"><i>02</i><span>Founder</span></div><div class="sc-t" data-go="2"><i>03</i><span>Owner-operator</span></div></div>
+  <div class="sc-body">
+    <div class="sc-p"><div class="sc-lab">SALES LEADER · $700M COMPANY</div><div class="sc-one" contenteditable>She runs her full RevOps through BudyII.</div><div class="sc-cols"><div class="sc-c" style="animation-delay:.25s"><div class="k">THE LEADER</div><p contenteditable>Leads sales at a $700M company. Her team has 200 salespeople.</p></div><div class="sc-c" style="animation-delay:.5s"><div class="k">THE JOB</div><p contenteditable>Revenue operations: the work that a RevOps team usually does.</p></div><div class="sc-c got" style="animation-delay:.75s"><div class="k">HOW BUDYII DOES IT</div><p contenteditable>Pulls CRM data, asks reps for updates, and sends her the pipeline and forecast.</p></div></div><div class="sc-em"><div class="av"><img src="IMG13" alt=""></div><div><b contenteditable>Weekly RevOps review</b><span contenteditable>Pipeline, forecast and activity for all 200 reps.</span></div><i class="ex">EXAMPLE EMAIL</i></div></div>
+    <div class="sc-p"><div class="sc-lab">FOUNDER · IT SERVICES</div><div class="sc-one" contenteditable>His chief of staff is BudyII.</div><div class="sc-cols"><div class="sc-c" style="animation-delay:.25s"><div class="k">THE LEADER</div><p contenteditable>Founder and CEO of an IT services company.</p></div><div class="sc-c" style="animation-delay:.5s"><div class="k">THE JOB</div><p contenteditable>Chief of staff: performance management and tracking for all employees.</p></div><div class="sc-c got" style="animation-delay:.75s"><div class="k">HOW BUDYII DOES IT</div><p contenteditable>Tracks each person's work, checks in with managers, and tells him who needs attention.</p></div></div><div class="sc-em"><div class="av"><img src="IMG14" alt=""></div><div><b contenteditable>Team performance this week</b><span contenteditable>Who is on track, who is behind, and why.</span></div><i class="ex">EXAMPLE EMAIL</i></div></div>
+    <div class="sc-p"><div class="sc-lab">OWNER-OPERATOR</div><div class="sc-one" contenteditable>He vibe-coded his whole tech stack. BudyII is his IT admin.</div><div class="sc-cols"><div class="sc-c" style="animation-delay:.25s"><div class="k">THE LEADER</div><p contenteditable>Owns and runs the business. Built every internal system himself.</p></div><div class="sc-c" style="animation-delay:.5s"><div class="k">THE JOB</div><p contenteditable>IT admin for the systems he built.</p></div><div class="sc-c got" style="animation-delay:.75s"><div class="k">HOW BUDYII DOES IT</div><p contenteditable>Watches the systems, handles access and fixes, and asks him only for decisions.</p></div></div><div class="sc-em"><div class="av"><img src="IMG15" alt=""></div><div><b contenteditable>Systems check: all running</b><span contenteditable>One access request needs your approval.</span></div><i class="ex">EXAMPLE EMAIL</i></div></div>
+  </div>
+</section>
+<!--/S-->
+
+<!--S:you-->
+<section class="slide dark" data-title="Do you see yourself here?">
+  <div class="s1c1"></div><div class="s1c2"></div><img class="s1bot" src="IMG0" alt="">
+  <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
+  <div class="yo-k lbl">A question for you</div>
+  <div class="yo-h" contenteditable>Do you see yourself here?</div>
+  <div class="yo-l">
+    <div style="animation-delay:.2s">You take risks.</div>
+    <div style="animation-delay:.4s">You see the big picture.</div>
+    <div style="animation-delay:.6s">You try new things first.</div>
+    <div style="animation-delay:.8s">You never have enough time.</div>
+  </div>
+</section>
+<!--/S-->
+
+<!--S:invite-->
+<section class="slide dark" data-title="By invitation only">
+  <div class="s1c1" style="left:320px"></div>
+  <div class="iv-card">
+    <img src="IMG1" alt="">
+    <div class="lbl">BudyII · By invitation only</div>
+    <h2>You’re in.</h2>
+    <p contenteditable>A circle few will enter. What waits inside is a teammate crafted for you, and only you. No two are alike. No one else will ever have yours.</p>
+    <div class="ft"><span class="lbl">Private beta</span><span class="lbl b">No cost to join</span></div>
+  </div>
+</section>
+<!--/S-->
+
+<!--S:ways-->
+<section class="slide dark" data-title="Where you come in">
+  <div class="s1c1"></div><div class="s1c2 s6glow"></div>
+  <div class="s6k">WHERE YOU COME IN</div>
+  <div class="tw-h" contenteditable>Two ways<br>to help.</div>
+  <div class="tw-s" contenteditable>We are choosing a small group of builders for the private beta.</div>
+  <div class="s6c" style="top:240px"><div class="n">01 · FOR YOU</div><div class="t" contenteditable>Join the private beta</div><div class="d" contenteditable>No cost. We build your teammate with you.</div></div>
+  <div class="s6c" style="top:462px"><div class="n">02 · FOR SOMEONE YOU KNOW</div><div class="t" contenteditable>Introduce one builder</div><div class="d" contenteditable>A CXO, founder or owner-operator who fits.</div></div>
+  <div class="tw-m"><span class="lbl">Email Samay</span><b>ksamay@budy.bot</b></div>
+  <div class="s1f2">BUDYBOT.AI</div>
+</section>
+<!--/S-->
+
+<!--S:questions-->
+<section class="slide dark" data-title="Questions">
+  <div class="s1c1"></div><div class="s1c2"></div><img class="s1bot" src="IMG0" alt="">
+  <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
+  <div class="yo-k lbl" style="top:330px">Thank you</div>
+  <div class="q-h">Questions?</div>
+  <div class="q-s">To join the beta or make an introduction, email Samay:<br><b>ksamay@budy.bot</b></div>
+  <div class="s1f1">YOUR DIGITAL TEAMMATE</div><div class="s1f2">BUDYBOT.AI</div>
+</section>
+<!--/S-->
+
+<!--S:appendix-->
+<section class="slide dark" data-title="Appendix">
+  <div class="s1c1"></div><div class="s1c2"></div>
+  <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
+  <div class="s6k">MORE DETAIL</div>
+  <div class="ag-h" style="top:380px">Appendix</div>
+</section>
+<!--/S-->
+
+<!--S:gap-->
+<section class="slide dark" data-title="AI does not take delegation" data-steps="2">
+  <div class="s1c1"></div><div class="s1c2"></div>
+  <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
+  <div class="s6k">WHAT WE HEARD</div>
+  <div class="gp-h" contenteditable>Today’s AI does not take delegation.</div>
+  <div class="gp-s" contenteditable>Builders use AI every day. It answers questions. It does not own the work.</div>
+  <div class="gp-c a" style="left:104px"><div class="lbl">AI tools today</div><ol><li><i>01</i>You ask a question.</li><li><i>02</i>It gives an answer.</li><li><i>03</i>You still do the work.</li></ol></div>
+  <div class="gp-c b" style="left:856px"><div class="lbl b">A delegated teammate</div><ol><li><i>01</i>You give it the task.</li><li><i>02</i>It owns the task to the end.</li><li><i>03</i>You get the result.</li></ol></div>
+</section>
+<!--/S-->
