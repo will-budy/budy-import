@@ -27,9 +27,9 @@ Move the mouse to show the bottom navigation bar. It hides after 2.5 seconds.
 1. Budy to BudyII (opening cut)
 2. Today (agenda)
 3. What senior living taught us
-4. Meet BudyII
-5. A builder's life is messy. Delegate it to BudyII.
-6. 74 interviews
+4. 74 interviews
+5. Meet BudyII
+6. A builder's life is messy. Delegate it to BudyII.
 7. AI does not take delegation
 8. The builder
 9. What is BudyII

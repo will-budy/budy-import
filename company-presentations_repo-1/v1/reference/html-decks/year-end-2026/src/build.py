@@ -49,7 +49,7 @@ gr=re.search(r'<div class="bz-r" data-t="1"><div class="bz-av a1">G.*?</div></di
 o[1]=o[1].replace(fr,'@@1').replace(gr,'@@2').replace('@@1',gr).replace('@@2',fr)
 o[1]=o[1].replace('Your bottleneck is bandwidth, not motivation.','A builder’s life is messy. Delegate it to BudyII.').replace('data-title="The bottleneck"','data-title="A builder’s life is messy"')
 o[1]=o[1].replace('Inbox · Mail','CEO · Inbox').replace('mail.yourcompany.com/inbox','mail.yourcompany.com/ceo').replace('<b>Inbox</b>','<b>CEO’s inbox</b>')
-order=[S['cut'],S['agenda'],S['pattern'],o[0],o[1],S['interviews'],S['gap'],S['builder'],o[2],o[3],o[4],S['you'],S['invite'],S['ways'],S['questions'],S['appendix'],S['stories'],S['split']]
+order=[S['cut'],S['agenda'],S['pattern'],S['interviews'],o[0],o[1],S['gap'],S['builder'],o[2],o[3],o[4],S['you'],S['invite'],S['ways'],S['questions'],S['appendix'],S['stories'],S['split']]
 body=''.join(f'<div class="cell"><div class="frame">{s}</div></div>\n' for s in order)
 head,rest=t.split('<div id="deck">\n',1)
 tail='</div><div id="hud">'+rest.split('</div><div id="hud">',1)[1]
