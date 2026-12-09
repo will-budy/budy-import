@@ -28,20 +28,20 @@ Move the mouse to show the bottom navigation bar. It hides after 2.5 seconds.
 2. Today (agenda)
 3. What senior living taught us
 4. 74 interviews
-5. Meet BudyII
-6. A builder's life is messy. Delegate it to BudyII.
-7. AI does not take delegation
-8. The builder
-9. What is BudyII
+5. What is BudyII
+6. The builder
+7. Meet BudyII
+8. A builder's life is messy. Delegate it to BudyII.
+9. AI does not take delegation
 10. What is behind it (Dreamer and Doer)
 11. Call and email
 12. Do you see yourself here?
-13. By invitation only
-14. Where you come in
-15. Questions (email Samay: ksamay@budy.bot)
-16. Appendix
-17. Beta stories
-18. The split
+13. Where you come in
+14. Questions (email Samay: ksamay@budy.bot)
+15. Appendix
+16. Beta stories
+17. The split
+18. By invitation only (appendix)
 
 ## Edit the deck
 
