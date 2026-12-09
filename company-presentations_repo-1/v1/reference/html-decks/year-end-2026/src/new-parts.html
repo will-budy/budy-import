@@ -28,6 +28,13 @@
 .ct-yr{position:absolute;left:104px;top:838px;opacity:0;transition:opacity .6s .7s;color:#6e6a66}
 .s1 .ct-yr{opacity:1}
 
+/* 1 to 2: robot and title fly right into the agenda slide (engine: flyPlay in finalize.py) */
+[data-fly]{transform-origin:0 0}
+.fly-bot{position:absolute;right:104px;top:170px;width:380px;height:380px;filter:drop-shadow(0 0 60px rgba(0,150,255,.25))}
+.fly-title{position:absolute;right:104px;top:590px;font-size:110px;font-weight:800;letter-spacing:-.03em;color:#f3f1ef;line-height:1;white-space:nowrap}
+.fly-title b{color:var(--blue)}
+.fly-sub{position:absolute;right:104px;top:726px;width:470px;text-align:right;font-size:28px;line-height:1.35;color:#9e9a95;animation:up .7s 1s both}
+
 /* 2: agenda */
 .ag-h{position:absolute;left:104px;top:150px;font-size:110px;font-weight:700;letter-spacing:-.02em;color:#f3f1ef;line-height:1}
 .ag-s{position:absolute;left:104px;top:300px;width:600px;font-size:30px;line-height:1.35;color:#9e9a95}
@@ -181,9 +188,9 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 <!--S:cut-->
 <section class="slide dark" data-title="Budy to BudyII" data-steps="1">
   <div class="ct-dk"></div><div class="s1c1"></div><div class="s1c2"></div>
-  <div class="ct-r"><img class="ct-bot" src="IMG0" alt="">
+  <div class="ct-r"><img class="ct-bot" data-fly="bot" src="IMG0" alt="">
   <div class="ct-rk lbl b">Where we are now</div>
-  <div class="ct-rh">Budy<b>II</b></div>
+  <div class="ct-rh" data-fly="title">Budy<b>II</b></div>
   <div class="ct-rs" contenteditable>A personal AI business teammate for builders.</div></div>
   <div class="ct-pp"><div class="ct-lc">
     <div class="ct-lk lbl">Where we started</div>
@@ -198,7 +205,9 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 <!--S:agenda-->
 <section class="slide dark" data-title="Today">
   <div class="s1c1"></div><div class="s1c2 s6glow"></div>
-  <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
+  <img class="fly-bot" data-fly="bot" src="IMG0" alt="">
+  <div class="fly-title" data-fly="title">Budy<b>II</b></div>
+  <div class="fly-sub">A personal AI business teammate for builders.</div>
   <div class="s6k">YEAR-END UPDATE · 2026</div>
   <div class="ag-h">Today</div>
   <div class="ag-l">

@@ -318,6 +318,13 @@ body.overview #hud{display:none}
 .ct-yr{position:absolute;left:104px;top:838px;opacity:0;transition:opacity .6s .7s;color:#6e6a66}
 .s1 .ct-yr{opacity:1}
 
+/* 1 to 2: robot and title fly right into the agenda slide (engine: flyPlay in finalize.py) */
+[data-fly]{transform-origin:0 0}
+.fly-bot{position:absolute;right:104px;top:170px;width:380px;height:380px;filter:drop-shadow(0 0 60px rgba(0,150,255,.25))}
+.fly-title{position:absolute;right:104px;top:590px;font-size:110px;font-weight:800;letter-spacing:-.03em;color:#f3f1ef;line-height:1;white-space:nowrap}
+.fly-title b{color:var(--blue)}
+.fly-sub{position:absolute;right:104px;top:726px;width:470px;text-align:right;font-size:28px;line-height:1.35;color:#9e9a95;animation:up .7s 1s both}
+
 /* 2: agenda */
 .ag-h{position:absolute;left:104px;top:150px;font-size:110px;font-weight:700;letter-spacing:-.02em;color:#f3f1ef;line-height:1}
 .ag-s{position:absolute;left:104px;top:300px;width:600px;font-size:30px;line-height:1.35;color:#9e9a95}
@@ -495,9 +502,9 @@ body.idle #nav{opacity:0;transform:translate(-50%,12px);pointer-events:none}
 </style></head><body><div id="deck">
 <div class="cell"><div class="frame"><section class="slide dark" data-title="Budy to BudyII" data-steps="1">
   <div class="ct-dk"></div><div class="s1c1"></div><div class="s1c2"></div>
-  <div class="ct-r"><img class="ct-bot" src="budyii-bot.png" alt="">
+  <div class="ct-r"><img class="ct-bot" data-fly="bot" src="budyii-bot.png" alt="">
   <div class="ct-rk lbl b">Where we are now</div>
-  <div class="ct-rh">Budy<b>II</b></div>
+  <div class="ct-rh" data-fly="title">Budy<b>II</b></div>
   <div class="ct-rs" contenteditable>A personal AI business teammate for builders.</div></div>
   <div class="ct-pp"><div class="ct-lc">
     <div class="ct-lk lbl">Where we started</div>
@@ -509,7 +516,9 @@ body.idle #nav{opacity:0;transform:translate(-50%,12px);pointer-events:none}
 </section></div></div>
 <div class="cell"><div class="frame"><section class="slide dark" data-title="Today">
   <div class="s1c1"></div><div class="s1c2 s6glow"></div>
-  <div class="wm s1wm"><img src="budyii-logo.png" alt=""><span>Budy<b>II</b></span></div>
+  <img class="fly-bot" data-fly="bot" src="budyii-bot.png" alt="">
+  <div class="fly-title" data-fly="title">Budy<b>II</b></div>
+  <div class="fly-sub">A personal AI business teammate for builders.</div>
   <div class="s6k">YEAR-END UPDATE · 2026</div>
   <div class="ag-h">Today</div>
   <div class="ag-l">
@@ -709,7 +718,17 @@ body.idle #nav{opacity:0;transform:translate(-50%,12px);pointer-events:none}
       cells.forEach(c=>{c.style.width='';c.style.height='';});
       frames.forEach((f,i)=>{f.style.transform='translate('+ox+'px,'+oy+'px) scale('+s+')';f.style.display=i===cur?'block':'none';});}
   }
-  function go(n,toEnd){cur=Math.max(0,Math.min(frames.length-1,n));step=toEnd?maxSteps(cur):0;setSteps(cur,step);fit();try{history.replaceState(null,'','#'+(cur+1))}catch(e){}if(window.onDeck)onDeck(cur);}
+  function flyRects(f){return [...f.querySelectorAll('[data-fly]')].map(e=>[e.dataset.fly,e.getBoundingClientRect()]);}
+  function flyPlay(f,from){const sc=f.getBoundingClientRect().width/1600; if(!sc) return;
+    from.forEach(([k,a])=>{const e=f.querySelector('[data-fly="'+k+'"]'); if(!e) return; const b=e.getBoundingClientRect(); if(!b.width||!b.height) return;
+      e.style.transition='none'; e.style.transform='translate('+((a.left-b.left)/sc)+'px,'+((a.top-b.top)/sc)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+      void e.offsetWidth; e.style.transition='transform 1.1s cubic-bezier(.7,0,.2,1)'; e.style.transform='';
+      setTimeout(()=>{e.style.transition='';},1200);}); }
+  function go(n,toEnd){const from=cur,fly=!overview&&n!==from&&((from===0&&n===1)||(from===1&&n===0));const rects=fly?flyRects(frames[from]):null;
+    frames.forEach(f=>{f.style.animation='';});
+    cur=Math.max(0,Math.min(frames.length-1,n));step=toEnd?maxSteps(cur):0;setSteps(cur,step);if(fly)frames[cur].style.animation='none';fit();
+    if(fly)flyPlay(frames[cur],rects);
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}if(window.onDeck)onDeck(cur);}
   function next(){ if(step<maxSteps(cur)){step++;setSteps(cur,step);} else if(cur<frames.length-1) go(cur+1); }
   function prev(){ if(step>0){step--;setSteps(cur,step);} else if(cur>0) go(cur-1,true); }
   window.DECK={go:n=>{if(overview)toggle();go(n)},next:()=>next(),prev:()=>prev(),grid:()=>toggle(),cur:()=>cur,isGrid:()=>overview,titles:frames.map(f=>f.querySelector('.slide').dataset.title)};

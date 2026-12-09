@@ -11,6 +11,22 @@ s = s.replace("function toggle(){overview=!overview;",
 # keep keys out of the slide menu; let digits jump
 s = s.replace("addEventListener('keydown',e=>{ if(e.target.isContentEditable) return;",
     "addEventListener('keydown',e=>{ if(e.target.isContentEditable||e.target.closest&&e.target.closest('#nav')) return;")
+# 1b. shared-element flight between slide 1 and 2: elements with the same data-fly key
+#     glide from where they were to where they land (FLIP), instead of cutting.
+OLDGO="function go(n,toEnd){cur=Math.max(0,Math.min(frames.length-1,n));step=toEnd?maxSteps(cur):0;setSteps(cur,step);fit();try{history.replaceState(null,'','#'+(cur+1))}catch(e){}if(window.onDeck)onDeck(cur);}"
+NEWGO="""function flyRects(f){return [...f.querySelectorAll('[data-fly]')].map(e=>[e.dataset.fly,e.getBoundingClientRect()]);}
+  function flyPlay(f,from){const sc=f.getBoundingClientRect().width/1600; if(!sc) return;
+    from.forEach(([k,a])=>{const e=f.querySelector('[data-fly="'+k+'"]'); if(!e) return; const b=e.getBoundingClientRect(); if(!b.width||!b.height) return;
+      e.style.transition='none'; e.style.transform='translate('+((a.left-b.left)/sc)+'px,'+((a.top-b.top)/sc)+'px) scale('+(a.width/b.width)+','+(a.height/b.height)+')';
+      void e.offsetWidth; e.style.transition='transform 1.1s cubic-bezier(.7,0,.2,1)'; e.style.transform='';
+      setTimeout(()=>{e.style.transition='';},1200);}); }
+  function go(n,toEnd){const from=cur,fly=!overview&&n!==from&&((from===0&&n===1)||(from===1&&n===0));const rects=fly?flyRects(frames[from]):null;
+    frames.forEach(f=>{f.style.animation='';});
+    cur=Math.max(0,Math.min(frames.length-1,n));step=toEnd?maxSteps(cur):0;setSteps(cur,step);if(fly)frames[cur].style.animation='none';fit();
+    if(fly)flyPlay(frames[cur],rects);
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}if(window.onDeck)onDeck(cur);}"""
+assert OLDGO in s
+s = s.replace(OLDGO, NEWGO)
 assert 'window.DECK' in s and 'onDeck(cur);}' in s
 
 # 2. fit: fill the screen, centered, on a dark stage
