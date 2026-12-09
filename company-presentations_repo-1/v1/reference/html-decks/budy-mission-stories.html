@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BudyII mission workflows</title>
+<style>
+  :root {
+    --blue: #0096ff; --dark: #0b0b0b; --paper: #faf9f9; --ink: #161616;
+    --panel: #131b26; --panel-line: #2a3242; --owner: #e0b25a; --text: #f2f0ea; --body: #c9d1d9; --mute: #9aa3ad;
+    --sans: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Fragment Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--dark); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--panel-line); }
+  .brand { font-size: 22px; font-weight: 700; }
+  .brand span { color: var(--blue); }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  nav.tabs button {
+    background: transparent; color: var(--body); border: 1px solid var(--panel-line); border-radius: 999px;
+    padding: 8px 14px; font: 600 13px var(--sans); cursor: pointer;
+  }
+  nav.tabs button[aria-selected="true"] { border-color: var(--blue); color: var(--text); background: #0d1a28; }
+
+  .mission { display: none; }
+  .mission.on { display: block; animation: up .45s both; }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin-top: 22px; }
+  h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; margin-top: 8px; }
+  .lede { margin-top: 10px; color: var(--mute); font-size: 15px; line-height: 1.5; max-width: 1000px; }
+
+  /* single progress bar, with phase labels beneath */
+  .progress { margin: 26px 0 0; }
+  .track { position: relative; height: 4px; background: var(--panel-line); border-radius: 4px; }
+  .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--blue); border-radius: 4px; transition: width .5s ease; }
+  .phases { position: relative; height: 18px; margin-top: 10px; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .phases span { position: absolute; top: 0; white-space: nowrap; transition: color .4s; }
+  .phases span.lit { color: var(--text); }
+
+  /* hero carousel */
+  .stage { position: relative; margin: 26px auto 0; max-width: 760px; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--panel-line); border-radius: 16px; padding: 28px 30px;
+    min-height: 250px; transition: border-color .3s;
+  }
+  .hero.gate { border-color: var(--owner); }
+  .hero-top { display: flex; align-items: center; gap: 12px; }
+  .num { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--blue); color: var(--blue); font: 700 13px var(--mono); display: flex; align-items: center; justify-content: center; }
+  .gate .num { border-color: var(--owner); color: var(--owner); }
+  .gate-tag { margin-left: auto; font: 700 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--owner); white-space: nowrap; }
+  .fade { animation: fade .45s both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .title { font-size: 24px; font-weight: 700; margin-top: 16px; }
+  .hero-body { display: grid; grid-template-columns: 1fr 180px; gap: 28px; align-items: center; }
+  .copy { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--body); max-width: 60ch; text-align: left; }
+  .art { width: 180px; height: 150px; border-radius: 14px; background: #0d1520; border: 1px solid var(--panel-line); color: var(--blue); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .3s; user-select: none; }
+  .art:hover { border-color: var(--blue); }
+  .art svg { width: 110px; height: 110px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s ease; }
+  .art:hover svg { transform: scale(1.04); }
+  .art.gate { color: var(--owner); }
+  .art .k, .art .p, .art .b, .art .r, .art .c, .art .h { transition: transform .5s ease, opacity .4s ease; transform-box: fill-box; transform-origin: center; }
+  .art.on .k { transform: translateX(16px); }
+  .art.on .p { transform: translate(14px, -12px); }
+  .art.on .b { transform: scaleY(1.45); }
+  .art.on .r { transform: rotate(180deg); }
+  .art.on .h { transform: translateY(-10px); }
+  .art .c { opacity: 0; }
+  .art.on .c { opacity: 1; }
+
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--panel-line); background: var(--panel);
+    color: var(--text); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrow:hover { border-color: var(--blue); }
+  .arrow:disabled { opacity: .3; cursor: default; }
+  .arrow.prev { left: -62px; }
+  .arrow.next { right: -62px; }
+
+  /* step carousel */
+  .cnav { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+  .cnav .arrow2 {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--panel-line);
+    background: var(--panel); color: var(--text); font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cnav .arrow2:hover { border-color: var(--blue); }
+  .cnav .arrow2:disabled { opacity: .3; cursor: default; }
+  .carousel { flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; scroll-behavior: smooth; }
+  .carousel::-webkit-scrollbar { display: none; }
+  .thumb {
+    flex: 1 1 0; min-width: 84px; aspect-ratio: 1 / 1; border-radius: 12px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+    padding: 12px; text-align: left; background: transparent; color: var(--mute);
+    border: 1px solid var(--panel-line); transition: border-color .3s, background .3s, color .3s;
+  }
+  .thumb:hover { border-color: #3d4d63; color: var(--body); }
+  .thumb .tn { font: 700 11px var(--mono); letter-spacing: .08em; }
+  .thumb .tt { font: 600 13px/1.25 var(--sans); }
+  .thumb.cur { border-color: var(--blue); color: var(--text); background: #0d1a28; }
+  .thumb.cur .tn { color: var(--blue); }
+  .thumb.gate.cur { border-color: var(--owner); }
+  .thumb.gate.cur .tn { color: var(--owner); }
+  .thumb.seen { color: var(--body); }
+  .thumb.cur { border-color: var(--blue); color: var(--text); background: #0d1a28; }
+  .thumb.cur b { color: var(--blue); }
+  .thumb.gate.cur { border-color: var(--owner); }
+  .thumb.gate.cur b { color: var(--owner); }
+
+  /* proof segmented panel */
+  /* interlocking chevrons: each piece nests into the notch of the next */
+  /* Every piece points right; each notch is offset by 14px, leaving a uniform 6px chevron gap between pieces. */
+  .seg { display: flex; margin-top: 22px; width: 100%; }
+  .seg button {
+    flex: 1 1 0; min-width: 0; height: 52px; border: 0; padding: 0 30px; cursor: pointer;
+    background: #131b26; color: var(--mute); font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+    transition: background .3s, color .3s;
+  }
+  .seg button + button {
+    margin-left: -14px; padding-left: 40px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%);
+  }
+  .seg button:hover:not(.on) { background: #1a2433; color: var(--text); }
+  .seg button.on { background: var(--paper); color: var(--ink); }
+  .panel { margin-top: 12px; background: var(--paper); color: var(--ink); border-radius: 12px; padding: 16px 20px; font-size: 15px; line-height: 1.5; min-height: 64px; }
+
+  footer { margin-top: 36px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
+  @media (max-width: 760px) {
+    .arrow { width: 38px; height: 38px; top: auto; bottom: 22px; transform: none; }
+    .arrow.prev { left: 14px; right: auto; }
+    .arrow.next { right: 14px; left: auto; }
+    .hero { padding: 22px 20px 70px; }
+    .stage { margin-bottom: 0; }
+    .phases span:not(.lit) { opacity: .6; }
+    .hero-body { grid-template-columns: 1fr; }
+    .art { width: 100%; height: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Budy<span>II</span></div>
+    <div class="tag">Mission workflows · Getting started</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-m="cos" aria-selected="true">Chief of staff</button>
+    <button role="tab" data-m="ir" aria-selected="false">Investor relations</button>
+    <button role="tab" data-m="mr" aria-selected="false">Market research</button>
+  </nav>
+
+  <main id="main"></main>
+  <footer>Built for trusted delegation &amp; action · ← → step · R replay</footer>
+</div>
+
+<script>
+const MISSIONS = {
+  cos: {
+    name: "Chief of staff",
+    title: "Getting started with BudyII for chief of staff",
+    lede: "Your new teammate starts with a conversation. You set the missions, the limits and the approvals; it only reads what you open for it, and it only writes after you have reviewed.",
+    phases: ["Setup", "Approval and proof", "Go-live and upkeep"],
+    phaseAt: [0, 4, 8],
+    steps: [
+      ["Set the brief", "P2 · Tools for builders", "Your new teammate starts with a conversation. You tell it what matters most, what must never slip, and where it can make the call."],
+      ["Choose sources", "P1 · Persistent and personal", "It reads only what you open for it: your calendar, documents and meeting notes. If you never named a source, it never sees it."],
+      ["Name your agent", "P8 · Premium by design", "Every agent gets a name of its own and a workspace that fits how you work, set up before its first real task."],
+      ["Connect your tools", "P6 · White-glove, AI-delivered", "It connects to your tools one at a time: calendar and docs first, then ERP and warehouse reads. It only writes after you have reviewed."],
+      ["Set the limits", "P5 · Safe, scoped, accountable", "You set the limits by hand: what it may suggest, what it may send, and what always stays with you.", "Owner sets"],
+      ["Flag open decisions", "P3 · Powerful but legible", "It notices decisions that have no meeting yet, proposes a time, and drafts the invite. Nothing goes out until you say so."],
+      ["Approve outreach", "P5 · Safe, scoped, accountable", "Your team gets updates in Slack or email, in a voice you approved, and you see every message before it lands.", "Owner approves"],
+      ["Prove it in a trial", "P4 · Reliability is the product", "Before anyone relies on it, it runs a real task, produces a real report, and spends seven days in shadow, checked against what you actually did."],
+      ["Go or no-go", "P7 · Inspire, then compound", "You give the go or no-go. It earns your sign-off to keep driving action with velocity, learning while it works.", "Owner signs off"],
+      ["Keep it tuned", "P8 · Premium by design", "It keeps learning, sends you a sourced weekly summary on time, and gets a tune-up each quarter."]
+    ],
+    chips: [
+      ["Reads", "Calendar, Drive, meeting notes and the decision log. Tier 2 (Salesforce, ERP, warehouse) only through scoped service accounts."],
+      ["Needs your OK", "Invites, notes, and any Slack or email that goes out. Sends and CRM writes need a named approver."],
+      ["Proof", "Go / no-go on shadow-run metrics: acceptance rate, correction rate, and zero unapproved sends."]
+    ]
+  },
+  ir: {
+    name: "Investor relations",
+    title: "Getting started with BudyII for investor relations",
+    lede: "Your IR teammate starts with the investor calendar, the close calendar and the numbers that always get a second pair of eyes. It reads only what you point it to, and nothing reaches an investor without a named approver.",
+    phases: ["Setup", "Guardrails and delivery", "Go-live and upkeep"],
+    phaseAt: [0, 3, 6],
+    steps: [
+      ["Set the brief", "P2 · Tools for builders", "You sit down with your finance lead and IR lead. You all tell your Budy the investor calendar, when the books close, and which numbers always get a second pair of eyes. Nothing starts until you sign off."],
+      ["Choose sources", "P1 · Persistent and personal", "Your teammate learns from the places you trust: the investor pipeline, the data room, the close calendar, and the key numbers. It reads only what you have pointed it to."],
+      ["Connect your tools", "P6 · White-glove, AI-delivered", "It can read your calendar, documents, and notes, and look at the books and key numbers. It cannot change anything yet. Nothing is stitched down until the shape feels right."],
+      ["Set the limits", "P5 · Safe, scoped, accountable", "Approval matrix covers draft, propose, and send. Investor sends require a named IR approver. Every quoted figure carries a GL or warehouse source reference.", "Owner sets"],
+      ["Prepare investor meetings", "P3 · Powerful but legible", "Before each investor meeting, it gathers the last conversation, the open questions, and how the key numbers have moved, and has the brief ready a day early."],
+      ["Approve outreach", "P5 · Safe, scoped, accountable", "Slack or email requests to the controller and FP&A for stale actuals, sent only after the approver accepts the draft wording.", "Owner approves"],
+      ["Prove it in a trial", "P4 · Reliability is the product", "Seven-day shadow run: one investor pack and one monthly KPI tie-out, reconciled line by line against the ERP."],
+      ["Go or no-go", "P7 · Inspire, then compound", "Finance lead signs off once figures tie to the general ledger. Exceptions are logged in the audit trail, never adjusted silently.", "Owner signs off"],
+      ["Monthly close", "P8 · Premium by design", "On the third day after close, your monthly numbers arrive ready for review, with sources attached. Every quarter, you review what it can see and adjust the fit."]
+    ],
+    chips: [
+      ["Reads", "Investor pipeline, data room, close calendar, and key numbers. Read-only, and only where you have pointed it."],
+      ["Needs your OK", "Investor sends, which need a named IR approver, and any request to the controller or FP&A."],
+      ["Proof", "Every quoted figure carries a GL or warehouse source reference."]
+    ]
+  },
+  mr: {
+    name: "Market research",
+    title: "Getting started with BudyII for market research",
+    lede: "Your research teammate starts with the competitors and the decisions they must inform. It reads only what you point it to, and it cannot change your research library or pricing tables.",
+    phases: ["Setup", "Guardrails and delivery", "Cadence"],
+    phaseAt: [0, 4, 7],
+    steps: [
+      ["Set the brief", "P2 · Tools for builders", "Name the competitors, the markets, and the decisions this intelligence must inform."],
+      ["Choose sources", "P1 · Persistent and personal", "Public filings, press releases, product pages, job postings and licensed analyst notes the team already holds."],
+      ["Name your agent", "P8 · Premium by design", "It works under its own research name, with a list of approved sources and a note of where every claim came from."],
+      ["Connect your tools", "P2 · Tools for builders", "It can read the research library, your win and loss notes, and the pricing tables. It cannot change any of them."],
+      ["Set the limits", "P5 · Safe, scoped, accountable", "It only digs where it should. Every claim arrives with a source and a date.", "Owner sets"],
+      ["Get the weekly digest", "P3 · Powerful but legible", "Weekly signal digest ranked by deal impact: launches, price moves, leadership changes, and hiring shifts."],
+      ["Approve outreach", "P5 · Safe, scoped, accountable", "It asks product marketing and sales what they have seen in the field, but only after you approve the questions.", "Owner approves"],
+      ["Quarterly brief", "P3 · Powerful but legible", "Quarterly market brief with a changelog: what moved, what it means, and which decisions it touches."]
+    ],
+    chips: [
+      ["Reads", "Research library, win and loss notes, pricing tables, and public sources only, by default."],
+      ["Needs your OK", "Any question sent to product marketing or sales, and any outreach beyond public sources."],
+      ["Proof", "Every claim is sourced and dated, with a note of where it came from."]
+    ]
+  }
+};
+
+const main = document.getElementById("main");
+const state = {};
+const pad = n => String(n).padStart(2, "0");
+
+// Simple line icons. Classed parts (.k .p .b .r .c .h) animate when the tile is clicked (.on).
+const ICONS = {
+  target: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="36"/><circle cx="60" cy="60" r="20"/><circle class="h" cx="60" cy="60" r="5" fill="currentColor"/></svg>`,
+  book: `<svg viewBox="0 0 120 120"><path d="M22 28c12-6 26-6 38 2v64c-12-8-26-8-38-2z"/><path d="M98 28c-12-6-26-6-38 2v64c12-8 26-8 38-2z"/></svg>`,
+  badge: `<svg viewBox="0 0 120 120"><circle cx="60" cy="46" r="18"/><path d="M26 102c4-20 18-30 34-30s30 10 34 30"/><path class="c" d="M84 30l6 6 12-12" stroke="#0096ff"/></svg>`,
+  plug: `<svg viewBox="0 0 120 120"><rect x="34" y="40" width="52" height="40" rx="8"/><path d="M48 40V22M72 40V22M60 80v20"/></svg>`,
+  sliders: `<svg viewBox="0 0 120 120"><path d="M24 40h72M24 60h72M24 80h72"/><circle class="k" cx="42" cy="40" r="7" fill="#131b26"/><circle cx="78" cy="60" r="7" fill="#131b26"/><circle class="k" cx="60" cy="80" r="7" fill="#131b26"/></svg>`,
+  flag: `<svg viewBox="0 0 120 120"><path d="M34 100V20"/><path class="h" d="M34 22h56l-10 14 10 14H34"/></svg>`,
+  send: `<svg viewBox="0 0 120 120"><path d="M20 58l80-32-32 80-10-34z"/><path class="p" d="M20 58l40 10"/></svg>`,
+  flask: `<svg viewBox="0 0 120 120"><path d="M48 22h24M54 22v30L30 92c-4 8 2 14 10 14h40c8 0 14-6 10-14L66 52V22"/><path class="b" d="M38 78h44"/></svg>`,
+  toggle: `<svg viewBox="0 0 120 120"><rect x="18" y="42" width="84" height="36" rx="18"/><circle class="k" cx="38" cy="60" r="11" fill="currentColor"/></svg>`,
+  refresh: `<svg viewBox="0 0 120 120"><g class="r"><path d="M90 60a30 30 0 1 1-9-21"/><path d="M84 18v20H64"/></g></svg>`,
+  calendar: `<svg viewBox="0 0 120 120"><rect x="22" y="30" width="76" height="66" rx="8"/><path d="M22 52h76M42 22v16M78 22v16"/><path class="c" d="M48 72l8 8 18-18" stroke="#0096ff"/></svg>`,
+  chart: `<svg viewBox="0 0 120 120"><path d="M22 98h80"/><rect class="b" x="30" y="60" width="12" height="38" rx="2"/><rect class="b" x="54" y="44" width="12" height="54" rx="2"/><rect class="b" x="78" y="30" width="12" height="68" rx="2"/></svg>`,
+  inbox: `<svg viewBox="0 0 120 120"><path d="M20 66l12-40h56l12 40v28H20z"/><path d="M20 66h22l6 10h24l6-10h22"/></svg>`
+};
+const ICON_FOR = {
+  "Set the brief": "target", "Choose sources": "book", "Name your agent": "badge", "Connect your tools": "plug",
+  "Set the limits": "sliders", "Flag open decisions": "flag", "Approve outreach": "send", "Prove it in a trial": "flask",
+  "Go or no-go": "toggle", "Keep it tuned": "refresh", "Prepare investor meetings": "calendar", "Monthly close": "calendar",
+  "Get the weekly digest": "inbox", "Quarterly brief": "chart"
+};
+
+function build(key) {
+  const m = MISSIONS[key];
+  const n = m.steps.length;
+  const sec = document.createElement("section");
+  sec.className = "mission";
+  sec.id = "m-" + key;
+  const phases = m.phases.map((p, i) => `<span data-p="${m.phaseAt[i]}" style="left:${(m.phaseAt[i] / n) * 100}%">${p}</span>`).join("");
+  const thumbs = m.steps.map((s, i) => `<button class="thumb${s[3] ? " gate" : ""}" data-i="${i}" title="${s[0]}" aria-label="Step ${i + 1}: ${s[0]}"><span class="tn">${pad(i + 1)}</span><span class="tt">${s[0]}</span></button>`).join("");
+  const segs = m.chips.map((c, i) => `<button data-c="${i}">${c[0]}</button>`).join("");
+  sec.innerHTML = `
+    <div class="kicker">${m.name} · ${n} steps</div>
+    <h1>${m.title}</h1>
+    <p class="lede">${m.lede}</p>
+    <div class="progress">
+      <div class="track"><i></i></div>
+      <div class="phases">${phases}</div>
+    </div>
+    <div class="stage">
+      <button class="arrow prev" aria-label="Previous step">←</button>
+      <div class="hero" aria-live="polite"></div>
+      <button class="arrow next" aria-label="Next step">→</button>
+    </div>
+    <div class="cnav">
+      <button class="arrow2 cprev" aria-label="Previous step">←</button>
+      <div class="carousel">${thumbs}</div>
+      <button class="arrow2 cnext" aria-label="Next step">→</button>
+    </div>
+    <div class="seg">${segs}</div>
+    <div class="panel"></div>`;
+  main.appendChild(sec);
+  state[key] = { cur: 0, chip: 0 };
+
+  sec.querySelector(".prev").addEventListener("click", () => go(key, state[key].cur - 1));
+  sec.querySelector(".next").addEventListener("click", () => go(key, state[key].cur + 1));
+  sec.querySelectorAll(".thumb").forEach(t => t.addEventListener("click", () => go(key, +t.dataset.i)));
+  sec.querySelector(".cprev").addEventListener("click", () => go(key, state[key].cur - 1));
+  sec.querySelector(".cnext").addEventListener("click", () => go(key, state[key].cur + 1));
+  sec.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    state[key].chip = +b.dataset.c;
+    renderChip(key);
+  }));
+  render(key, false);
+}
+
+function render(key, animate = true) {
+  const m = MISSIONS[key], st = state[key], n = m.steps.length, sec = document.getElementById("m-" + key);
+  const s = m.steps[st.cur];
+  const hero = sec.querySelector(".hero");
+  hero.classList.toggle("gate", !!s[3]);
+  hero.innerHTML = `
+    <div class="hero-body fade">
+      <div>
+        <div class="hero-top"><div class="num">${pad(st.cur + 1)}</div>${s[3] ? `<div class="gate-tag">${s[3]}</div>` : ""}</div>
+        <div class="title">${s[0]}</div>
+        <div class="copy">${s[2]}</div>
+      </div>
+      <div class="art${s[3] ? " gate" : ""}" role="button" tabindex="0" aria-label="Preview: ${s[0]}">${ICONS[ICON_FOR[s[0]] || "target"]}</div>
+    </div>`;
+  const art = hero.querySelector(".art");
+  const toggleArt = () => art.classList.toggle("on");
+  art.addEventListener("click", toggleArt);
+  art.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleArt(); } });
+  sec.querySelector(".track i").style.width = ((st.cur + 1) / n) * 100 + "%";
+  const phaseIdx = m.phaseAt.reduce((acc, at, i) => (st.cur >= at ? i : acc), 0);
+  sec.querySelectorAll(".phases span").forEach((p, i) => p.classList.toggle("lit", i <= phaseIdx));
+  sec.querySelector(".prev").disabled = st.cur === 0;
+  sec.querySelector(".next").disabled = st.cur === n - 1;
+  sec.querySelector(".cprev").disabled = st.cur === 0;
+  sec.querySelector(".cnext").disabled = st.cur === n - 1;
+  sec.querySelectorAll(".thumb").forEach((t, i) => {
+    t.classList.toggle("cur", i === st.cur);
+    t.classList.toggle("seen", i <= st.cur);
+  });
+  const cur = sec.querySelector(".thumb.cur");
+  if (cur && animate) cur.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+  renderChip(key);
+}
+
+function renderChip(key) {
+  const m = MISSIONS[key], st = state[key], sec = document.getElementById("m-" + key);
+  sec.querySelectorAll(".seg button").forEach((b, i) => b.classList.toggle("on", i === st.chip));
+  sec.querySelector(".panel").textContent = m.chips[st.chip][1];
+}
+
+function go(key, i) {
+  const n = MISSIONS[key].steps.length;
+  state[key].cur = Math.min(Math.max(0, i), n - 1);
+  render(key);
+}
+
+let current = "cos";
+function show(key) {
+  current = key;
+  document.querySelectorAll(".mission").forEach(s => s.classList.toggle("on", s.id === "m-" + key));
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.m === key));
+  render(key, false);
+}
+
+Object.keys(MISSIONS).forEach(build);
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => show(b.dataset.m)));
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(current, state[current].cur + 1);
+  else if (e.key === "ArrowLeft") go(current, state[current].cur - 1);
+  else if (e.key === "r" || e.key === "R") go(current, 0);
+});
+show("cos");
+</script>
+</body>
+</html>
