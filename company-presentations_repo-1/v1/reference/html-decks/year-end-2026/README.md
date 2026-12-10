@@ -35,13 +35,13 @@ Move the mouse to show the bottom navigation bar. It hides after 2.5 seconds.
 9. AI does not take delegation
 10. What is behind it (Dreamer and Doer)
 11. Call and email
-12. Do you see yourself here?
-13. Where you come in
-14. Questions (email Samay: ksamay@budy.bot)
-15. Appendix
-16. Beta stories
-17. The split
-18. By invitation only (appendix)
+12. Let's build together (email Samay: ksamay@budy.bot)
+13. Questions
+14. Appendix
+15. Beta stories
+16. The split
+17. By invitation only (appendix)
+18. Do you see yourself here? (appendix)
 
 ## Edit the deck
 

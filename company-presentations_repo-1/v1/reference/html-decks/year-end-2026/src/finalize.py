@@ -29,6 +29,10 @@ assert OLDGO in s
 s = s.replace(OLDGO, NEWGO)
 assert 'window.DECK' in s and 'onDeck(cur);}' in s
 
+# 1c. footer: slide number only (drop the slide title next to it)
+OLDPG="n.textContent=(i+1)+' / '+frames.length+' · '+sl.dataset.title;"
+assert OLDPG in s
+s = s.replace(OLDPG, "n.textContent=(i+1)+' / '+frames.length;")
 # 2. fit: fill the screen, centered, on a dark stage
 css = """
 /* ===== v2: presenter chrome ===== */
