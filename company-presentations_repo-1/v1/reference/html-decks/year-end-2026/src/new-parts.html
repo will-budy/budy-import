@@ -195,23 +195,25 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 /* slide 8: more room under the bold title; inbox + busy calendar column */
 .bz-head{height:98px}
 .bz-br{height:auto}
-.bz-cal{position:absolute;left:104px;top:631px;width:239px;height:239px;background:#fff;border:2px solid #d7d7d7;border-radius:18px;box-shadow:0 14px 40px rgba(47,47,47,.12);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s .3s,transform .6s .3s}
-.s1 .bz-cal,.s1 .bz-cs{opacity:1;transform:none}
+.bz-cal{position:absolute;left:104px;top:569px;width:239px;height:239px;transform-origin:0 0;background:#fff;border:2px solid #d7d7d7;border-radius:18px;box-shadow:0 14px 40px rgba(47,47,47,.12);overflow:hidden;opacity:0;transform:translateY(24px) scale(1.26);transition:opacity .6s .3s,transform .6s .3s}
+.s1 .bz-cal{opacity:1;transform:scale(1.26)}
+.s1 .bz-cs{opacity:1;transform:none}
 .cal-h{height:34px;display:flex;align-items:baseline;gap:8px;padding:8px 12px 0;border-bottom:1px solid #edf0f5}
 .cal-h b{font-size:15px;font-weight:700}.cal-h span{font-size:15px;color:#0096ff;font-weight:700}.cal-h em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#8a8a92;text-transform:uppercase}
 .cal-g{position:absolute;left:0;right:0;top:40px;height:200px}
 .cal-g .hr{position:absolute;left:0;right:0;height:0;border-top:1px solid #f0f1f4}
 .cal-g .hr u{position:absolute;left:5px;top:-6px;font-size:9px;text-decoration:none;color:#a0a0a8;font-family:var(--mono);background:#fff;padding-right:2px}
 .cal-g .ev{position:absolute;margin-left:30px;border-radius:5px;color:#fff;font-size:9.5px;font-weight:700;line-height:1.15;padding:2px 4px;overflow:hidden;white-space:nowrap;box-sizing:border-box}
-.bz-cs{position:absolute;left:361px;top:631px;width:207px;height:239px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .6s .45s,transform .6s .45s}
+.bz-cs{position:absolute;left:423px;top:569px;width:145px;height:301px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .6s .45s,transform .6s .45s}
 .bz-cs small{font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:#8a8a92}
-.bz-cs b{font-size:104px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#0096ff;margin-top:4px}
-.bz-cs span{font-size:26px;font-weight:700;line-height:1.2;color:#161616}
-.bz-cs span.m{font-size:19px;font-weight:500;color:#6e6a66;margin-top:6px}
+.bz-cs b{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#0096ff;margin-top:4px}
+.bz-cs span{font-size:24px;font-weight:700;line-height:1.2;color:#161616}
+.bz-cs span.m{font-size:18px;font-weight:500;color:#6e6a66;margin-top:6px}
 /* slide 12: single invite card */
-.tw-card{height:auto!important;padding-bottom:30px}
+.tw-card{height:auto!important;left:846px;width:650px;padding:40px 40px 44px;box-sizing:border-box}
+.tw-card .d{white-space:nowrap}
 .tw-card .t{margin-top:0!important}
-.tw-ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.tw-ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
 .tw-ul li{display:flex;align-items:center;gap:14px;font-size:26px;color:#f3f1ef}
 .tw-ul li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue);flex:none}
 
@@ -245,7 +247,7 @@ body:not(.overview) .frame{animation:fin .55s ease both}
   <div class="s1c1"></div><div class="s1c2 s6glow"></div>
   <img class="fly-bot" data-fly="bot" src="IMG0" alt="">
   <div class="fly-title" data-fly="title">Budy<b>II</b></div>
-  <div class="fly-sub">A personal AI business teammate for builders.</div>
+  <div class="fly-sub">A teammate for builders.</div>
   <div class="s6k">YEAR-END UPDATE · 2026</div>
   <div class="ag-h">Today</div>
   <div class="ag-l">
@@ -381,9 +383,9 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 <section class="slide dark" data-title="Let’s build together">
   <div class="s1c1"></div><div class="s1c2 s6glow"></div>
   <div class="s6k">WHERE YOU COME IN</div>
-  <div class="tw-h" contenteditable>Let’s build<br>together</div>
-  <div class="tw-s" contenteditable>We are choosing a small group of builders for the private beta.</div>
-  <div class="s6c tw-card" style="top:260px"><div class="t" contenteditable>Introduce us to someone</div><div class="d" contenteditable>A CXO, founder or owner-operator who fits.</div>
+  <div class="tw-h" contenteditable>Let’s build<br>together.</div>
+  <div class="tw-s" contenteditable>We are selecting a group of builders for the private beta.</div>
+  <div class="s6c tw-card" style="top:236px"><div class="t" contenteditable>Introduce us to someone</div><div class="d" contenteditable>A CXO, founder or owner-operator who fits:</div>
     <ul class="tw-ul"><li>They see the big picture</li><li>They try new things first</li><li>They never have enough time</li></ul></div>
   <div class="tw-m"><span class="lbl">Email Samay</span><b>ksamay@budy.bot</b></div>
   <div class="s1f2">BUDYBOT.AI</div>

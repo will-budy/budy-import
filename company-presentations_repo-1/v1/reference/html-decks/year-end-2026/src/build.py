@@ -104,12 +104,14 @@ fr=re.search(r'<div class="bz-r" data-t="1"><div class="bz-av a3">F.*?</div></di
 gr=re.search(r'<div class="bz-r" data-t="1"><div class="bz-av a1">G.*?</div></div></div>',o[1]).group(0)
 o[1]=o[1].replace(fr,'@@1').replace(gr,'@@2').replace('@@1',gr).replace('@@2',fr)
 o[1]=o[1].replace('Your bottleneck is bandwidth, not motivation.','A builder’s life is messy. Delegate it to BudyII.').replace('data-title="The bottleneck"','data-title="A builder’s life is messy"')
-o[1]=o[1].replace('Inbox · Mail','CEO · Inbox').replace('mail.yourcompany.com/inbox','mail.yourcompany.com/ceo').replace('<b>Inbox</b>','<b>CEO’s inbox</b>')
+o[1]=o[1].replace('Inbox · Mail','Inbox').replace('mail.yourcompany.com/inbox','mail.yourcompany.com/ceo').replace('<b>Inbox</b>','<b>CEO’s inbox</b>')
 o[0]=o[0].replace('<div class="s1f1">YOUR DIGITAL TEAMMATE</div>','').replace('<section class="slide dark"','<section class="slide dark meet"',1).replace('class="s1bot"','class="s1bot" decoding="sync" loading="eager"')
 assert 'YOUR DIGITAL TEAMMATE' not in o[0] and 'meet' in o[0]
 # slide 8: keep the three to-do emails, add a busy calendar square under them
 o[1]=re.sub(r'<div class="bz-r read">.*?</span></div></div></div>','',o[1],flags=re.S)
 assert 'bz-r read' not in o[1]
+o[1]=re.sub(r'<div class="bz-ah">.*?</span></div>','<span id="bzc" hidden></span>',o[1],count=1,flags=re.S)
+assert 'bz-ah' not in o[1] and 'id="bzc"' in o[1]
 def cal():
     P=20; blocks=[(8,9,0,2,'#0096ff','Standup'),(8.5,9.5,1,2,'#22b573','Recruiter'),(9.5,11,0,2,'#8b5cf6','Board prep'),(10,11.5,1,2,'#f59e0b','Investors'),
       (11,12,0,2,'#ec4899','Hiring'),(11.5,12.5,1,2,'#0096ff','GTM'),(12.5,13.5,0,1,'#14b8a6','Lunch: Jay'),(13.5,15,0,2,'#ef4444','Budget'),
