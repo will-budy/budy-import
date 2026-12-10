@@ -28,9 +28,9 @@ Move the mouse to show the bottom navigation bar. It hides after 2.5 seconds.
 2. Today (agenda)
 3. What senior living taught us
 4. 74 interviews
-5. What is BudyII
-6. The builder
-7. Meet BudyII
+5. The builder
+6. Meet BudyII
+7. What is BudyII
 8. A builder's life is messy. Delegate it to BudyII.
 9. AI does not take delegation
 10. What is behind it (Dreamer and Doer)

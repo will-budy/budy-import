@@ -142,7 +142,7 @@ def cal():
     return h+'</div></div><div class="bz-cs"><small>THURSDAY</small><b>12</b><span>meetings.</span><span class="m">Not one open hour.</span></div>'
 o[1]=o[1].replace('\n  </div>\n  <div class="bz-pan">','\n  </div>\n  '+cal()+'\n  <div class="bz-pan">',1)
 assert 'bz-cal' in o[1]
-order=[S['cut'],S['agenda'],S['pattern'],S['interviews'],o[2],S['builder'],o[0],o[1],S['gap'],o[3],o[4],S['ways'],S['questions'],S['appendix'],S['stories'],S['split'],S['invite'],S['you']]
+order=[S['cut'],S['agenda'],S['pattern'],S['interviews'],S['builder'],o[0],o[2],o[1],S['gap'],o[3],o[4],S['ways'],S['questions'],S['appendix'],S['stories'],S['split'],S['invite'],S['you']]
 body=''.join(f'<div class="cell"><div class="frame">{s}</div></div>\n' for s in order)
 head,rest=t.split('<div id="deck">\n',1)
 tail='</div><div id="hud">'+rest.split('</div><div id="hud">',1)[1]
