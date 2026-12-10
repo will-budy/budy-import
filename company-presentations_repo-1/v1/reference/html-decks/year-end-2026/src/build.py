@@ -66,11 +66,22 @@ def avatar_for(i,j):
     sk,hr,st,sh,bg,o=AVS[(i*7+j*3)%len(AVS)]
     return avatar(sk,hr,st,sh,bg,**o)
 
+
+NAMES=["Willow Crest","Maple Grove","Harbor View","Sunrise Meadows","Cedar Ridge","Golden Oak"]
+ICONS=[
+ '<svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0114 0"/><path d="M12 9v12M7.5 9v6M16.5 9v6M10 9v8M14 9v8"/></svg>',                               # willow
+ '<svg viewBox="0 0 24 24"><path d="M12 3l2 4 4-1-1 4 4 2-4 2 1 4-4-1-2 3-2-3-4 1 1-4-4-2 4-2-1-4 4 1z"/><path d="M12 17v4"/></svg>',                  # maple leaf
+ '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M7.5 12h9M5 15c0 3 3 5 7 5s7-2 7-5"/></svg>',                                 # anchor
+ '<svg viewBox="0 0 24 24"><path d="M3 17h18M6 20h12"/><path d="M7 17a5 5 0 0110 0"/><path d="M12 6v2M5.6 9.6l1.4 1.4M18.4 9.6 17 11M2 13h2M20 13h2"/></svg>', # sunrise
+ '<svg viewBox="0 0 24 24"><path d="M2 20 9 8l5 8 3-4 5 8z"/><path d="M9 8l1.5 2.5"/></svg>',                                                           # ridge
+ '<svg viewBox="0 0 24 24"><path d="M7 11h10c0 5-2 8-5 9-3-1-5-4-5-9z"/><path d="M6 11c0-3 2.5-5 6-5s6 2 6 5"/><path d="M12 6V3"/></svg>',                # acorn
+]
+
 h='';pts=[]
 for i,c in enumerate(cols):
     x=104+i*200
     rows=''.join(f'<div class="pt-p{" m" if j==mv[i] else ""}"><i>{avatar_for(i,j)}</i><span>{r}</span></div>' for j,r in enumerate(c))
-    h+=f'<div class="pt-col" style="left:{x}px;top:262px"><div class="hd"><em>{BLDG}</em><span class="lbl">Account {i+1:02d}</span></div><div class="pt-card" style="height:510px">{rows}</div></div>'
+    h+=f'<div class="pt-col" style="left:{x}px;top:262px"><div class="hd"><em>{ICONS[i]}</em><span class="lbl">{NAMES[i]}</span></div><div class="pt-card" style="height:510px">{rows}</div></div>'
     pts.append((x+39,262+42+16+48+mv[i]*96))
 pts.append((1316,508))
 d=f'M{pts[0][0]} {pts[0][1]}'
