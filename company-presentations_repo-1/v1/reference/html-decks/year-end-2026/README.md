@@ -30,18 +30,18 @@ Move the mouse to show the bottom navigation bar. It hides after 2.5 seconds.
 4. 74 interviews
 5. The builder
 6. Meet BudyII
-7. What is BudyII
-8. A builder's life is messy. Delegate it to BudyII.
-9. AI does not take delegation
-10. What is behind it (Dreamer and Doer)
-11. Call and email
-12. Let's build together (email Samay: ksamay@budy.bot)
-13. Questions
-14. Appendix
+7. Call and email
+8. AI does not take delegation
+9. Let's build together (email Samay: ksamay@budy.bot)
+10. Questions
+11. Appendix
+12. What is BudyII
+13. A builder's life is messy. Delegate it to BudyII.
+14. What is behind it (Dreamer and Doer)
 15. Beta stories
 16. The split
-17. By invitation only (appendix)
-18. Do you see yourself here? (appendix)
+17. By invitation only
+18. Do you see yourself here?
 
 ## Edit the deck
 
