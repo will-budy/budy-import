@@ -1,0 +1,107 @@
+Subject: Thank you for joining us: From Budy to BudyII
+Preheader: Thank you for joining us. Here is the year in one read, and one way you can help.
+
+BUDYII · YEAR-END UPDATE · DECEMBER 2026
+
+THANK YOU FOR JOINING US.
+A year-end note for Budy's Buddies.
+
+Hi Budy's Buddies,
+
+Thank you for spending time with us this morning—we greatly appreciate that you attended to hear where we are going.
+
+----------------------------------------
+WHERE WE STARTED
+From Budy to BudyII
+
+We began by building AI for senior living operators. Across accounts, one type of person understood it first: the builder. They didn't always carry the same title, but they had the same disposition.
+
+This quarter we interviewed 74 CXOs, founders, and owner-operators. Three things consistently came up:
+
+01 They want leverage.
+   Their judgment is the asset, and it does not scale past their own calendar.
+02 They want work off their plate.
+   Not more advice. They want someone to own the task and close it.
+03 They want their time back.
+   For the decisions only they can make, and for life outside work.
+
+KNOW A BUILDER?
+Email Samay: ksamay@budy.bot
+
+----------------------------------------
+WHAT BUDYII IS
+A teammate, not a chatbot.
+
+BudyII is a teammate: a long-running AI counterpart that you can teach, delegate to, and grow with over time.
+
+Most AI today leaves you as the orchestrator. You supervise separate chats, carry context between them, and try to turn good answers into processes.
+
+BudyII is built for what comes next: trusted delegation and realized outcomes. You give it a task and it owns it.
+
+Think of the early personal computer. It did not tell people what to make. It gave capable people a general tool and let them create value in ways nobody predicted.
+
+----------------------------------------
+WHO IT'S FOR
+Built for builders.
+
+We are not building for an industry or a job title. BudyII is for the high-agency builder that needs a reliable teammate to help increase their leverage. They...
+
+ - see the big picture.
+ - try new things first.
+ - never have enough time.
+
+----------------------------------------
+WHAT IT'S LIKE
+Working with BudyII.
+
+01 It remembers.
+   It builds working context over time, so you stop re-explaining your goals, your preferences and your past decisions.
+02 You can see it.
+   You can always tell what it is doing, what it needs from you, and where it wants your approval.
+03 It is dependable.
+   We would rather it focus reliably, than promise everything.
+04 It stays in bounds.
+   Access is explicit and scoped. It decides when the stakes are low, and asks when a decision is unclear or hard to undo.
+05 It feels like a teammate.
+   No new system to operate. You work with it the way you would with a person: a call, then an email.
+
+----------------------------------------
+FROM THE PRIVATE BETA
+What builders hand to BudyII.
+
+SALES LEADER · $700M COMPANY
+She runs her full RevOps through BudyII.
+Her team has 200 salespeople. BudyII pulls CRM data, pings reps, and sends her the pipeline and forecast weekly.
+
+Two more beta builders put BudyII to work as a chief of staff and an IT admin for the systems they built themselves.
+
+----------------------------------------
+WHAT'S NEXT
+A small circle, by invitation.
+
+We are choosing a small group of builders for the private beta by invitation only. We build your teammate with you, starting with one job that matters. From there it compounds: each workflow you teach and each task you approve makes it more useful.
+
+Budy for Senior Living will continue as its own line of business with a dedicated salesperson.
+
+========================================
+WHERE YOU COME IN
+LET'S BUILD TOGETHER.
+
+INTRODUCE US TO SOMEONE
+A CXO, founder or owner-operator who fits:
+ - They see the big picture
+ - They try new things first
+ - They never have enough time
+
+EMAIL SAMAY
+ksamay@budy.bot
+========================================
+
+Thank you again.
+
+Samay
+BudyII · Your digital teammate
+
+BUDYBOT.AI
+You are receiving this because you joined us for the BudyII year-end update. Feel free to forward it to a builder you know.
+{{company_address}} · Unsubscribe: {{unsubscribe_url}}
