@@ -223,6 +223,15 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 .s1 .pt-p.m span{margin-left:0;padding:3px 6px;border-radius:6px}
 .pt-col .hd .lbl{font-size:12px;letter-spacing:.06em;white-space:nowrap}
 .pt-col .hd em{flex:none}
+
+/* slide 4: crowd of interviewees */
+.iv-d{display:block;top:545px;width:580px;height:300px}
+.iv-d .pp{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #faf9f9,0 4px 12px rgba(0,0,0,.14);animation:pop .4s both}
+.iv-d .pp svg{width:100%;height:100%;display:block}
+/* slides that share data-hold keep their shared content still; the rest fades in */
+body:not(.overview) .frame.hold{animation:none}
+body:not(.overview) .frame.hold .slide>*{animation:fin .55s ease both}
+body:not(.overview) .frame.hold .slide>.tw-m{animation:none}
 <!--/CSS-->
 
 <!--S:cut-->
@@ -380,7 +389,7 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 <!--/S-->
 
 <!--S:ways-->
-<section class="slide dark" data-title="Let’s build together">
+<section class="slide dark" data-title="Let’s build together" data-hold="email">
   <div class="s1c1"></div><div class="s1c2 s6glow"></div>
   <div class="s6k">WHERE YOU COME IN</div>
   <div class="tw-h" contenteditable>Let’s build<br>together.</div>
@@ -393,12 +402,12 @@ body:not(.overview) .frame{animation:fin .55s ease both}
 <!--/S-->
 
 <!--S:questions-->
-<section class="slide dark" data-title="Questions">
+<section class="slide dark" data-title="Questions" data-hold="email">
   <div class="s1c1"></div><div class="s1c2"></div><img class="s1bot" src="IMG0" alt="">
   <div class="wm s1wm"><img src="IMG1" alt=""><span>Budy<b>II</b></span></div>
   <div class="yo-k lbl" style="top:330px">Thank you</div>
   <div class="q-h">Questions?</div>
-  <div class="q-s">To join the beta or make an introduction, email Samay:<br><b>ksamay@budy.bot</b></div>
+  <div class="tw-m"><span class="lbl">Email Samay</span><b>ksamay@budy.bot</b></div>
   <div class="s1f1">YOUR DIGITAL TEAMMATE</div><div class="s1f2">BUDYBOT.AI</div>
 </section>
 <!--/S-->

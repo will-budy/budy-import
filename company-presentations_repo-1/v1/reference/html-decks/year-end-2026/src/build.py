@@ -88,7 +88,26 @@ d=f'M{pts[0][0]} {pts[0][1]}'
 for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
     dx=(x1-x0)/2; d+=f' C{x0+dx} {y0} {x1-dx} {y1} {x1} {y1}'
 S['pattern']=S['pattern'].replace('%%PATTERN%%',h+f'<svg class="pt-svg" viewBox="0 0 1600 900"><path d="{d}"/></svg>')
-S['interviews']=S['interviews'].replace('%%DOTS%%',''.join(f'<i style="animation-delay:{.2+k*.018:.3f}s"></i>' for k in range(74)))
+
+SHIRTS=['#2f3e57','#1f8a8a','#8a3b4a','#6b7a3a','#d9a441','#6b7280','#4a6fa5','#8b5cf6','#ef6a5b','#22b573','#0096ff','#222222']
+BGS=['#dbe7f4','#f4dfe3','#d9efee','#e8e9ee','#ecefd9','#f7ecd3','#e9e2fa','#fbe3df']
+def crowd(W=580):
+    rows=[8,11,13,14,14,14]; sizes=[42,46,50,54,57,60]; out=[]; y=0; k=0; maxw=0
+    layout=[]
+    for n,s in zip(rows,sizes):
+        step=s*0.74; width=(n-1)*step+s; maxw=max(maxw,width); layout.append((n,s,step,width,y)); y+=s*0.78
+    f=W/maxw
+    for n,s,step,width,y0 in layout:
+        for c in range(n):
+            sk,hr,st,sh,bg,o=AVS[(k*4+k//15)%len(AVS)]
+            svg=avatar(sk,hr,st,SHIRTS[(k*5)%len(SHIRTS)],BGS[(k*3)%len(BGS)],**o)
+            jx=((k*37)%11-5)*0.9; jy=((k*53)%9-4)*0.8
+            x=((W/f-width)/2+c*step+jx)*f; yy=(y0+jy)*f; sz=s*f
+            out.append(f'<span class="pp" style="left:{x:.1f}px;top:{yy:.1f}px;width:{sz:.1f}px;height:{sz:.1f}px;animation-delay:{.2+k*.018:.3f}s">{svg}</span>')
+            k+=1
+    assert k==74
+    return ''.join(out)
+S['interviews']=S['interviews'].replace('%%DOTS%%',crowd())
 # originals
 cells=re.findall(r'<div class="cell"><div class="frame">(.*?)</div></div>\n(?=<div class="cell">|</div><div id="hud">)',t,re.S)
 assert len(cells)==7,len(cells)

@@ -21,8 +21,9 @@ NEWGO="""function flyRects(f){return [...f.querySelectorAll('[data-fly]')].map(e
       void e.offsetWidth; e.style.transition='transform 1.1s cubic-bezier(.7,0,.2,1)'; e.style.transform='';
       setTimeout(()=>{e.style.transition='';},1200);}); }
   function go(n,toEnd){const from=cur,fly=!overview&&n!==from&&((from===0&&n===1)||(from===1&&n===0));const rects=fly?flyRects(frames[from]):null;
-    frames.forEach(f=>{f.style.animation='';});
-    cur=Math.max(0,Math.min(frames.length-1,n));step=toEnd?maxSteps(cur):0;setSteps(cur,step);if(fly)frames[cur].style.animation='none';fit();
+    const hv=i=>frames[i].querySelector('.slide').dataset.hold,tg=Math.max(0,Math.min(frames.length-1,n)),hold=!overview&&tg!==from&&!!hv(from)&&hv(from)===hv(tg);
+    frames.forEach(f=>{f.style.animation='';f.classList.remove('hold');});
+    cur=tg;step=toEnd?maxSteps(cur):0;setSteps(cur,step);if(fly)frames[cur].style.animation='none';if(hold)frames[cur].classList.add('hold');fit();
     if(fly)flyPlay(frames[cur],rects);
     try{history.replaceState(null,'','#'+(cur+1))}catch(e){}if(window.onDeck)onDeck(cur);}"""
 assert OLDGO in s
